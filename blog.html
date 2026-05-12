@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events – Createx</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --orange: #FF5722;
+      --orange-light: #FF7043;
+      --pink-bg: #FFF0EC;
+      --dark: #1A1A2E;
+      --text: #3D3D5C;
+      --gray: #8B8FA8;
+      --white: #fff;
+      --yellow: #FFD54F;
+      --card-shadow: 0 4px 24px rgba(0, 0, 0, .08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: #fff;
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 80px;
+      height: 70px;
+      background: #fff;
+      border-bottom: 1px solid #f0f0f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--dark);
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: .95rem;
+      font-weight: 500;
+      transition: .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--orange);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .btn-consult {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-login {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: .9rem;
+      cursor: pointer;
+    }
+
+    .page-hero {
+      background: var(--pink-bg);
+      padding: 60px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-label {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .page-hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      color: var(--dark);
+    }
+
+    .deco {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border: 3px solid #FFD54F;
+      border-radius: 50%;
+      opacity: .5;
+    }
+
+    .deco1 {
+      top: 20px;
+      left: 80px;
+    }
+
+    .deco2 {
+      bottom: 20px;
+      right: 120px;
+      width: 50px;
+      height: 50px;
+      border-color: var(--orange);
+    }
+
+    /* TOOLBAR */
+    .toolbar {
+      padding: 32px 80px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #f0f0f0;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-label {
+      font-size: .85rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    .toolbar select {
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: .9rem;
+      outline: none;
+      color: var(--text);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .toolbar select:focus {
+      border-color: var(--orange);
+    }
+
+    .toolbar-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--orange);
+    }
+
+    .search-box input {
+      border: none;
+      padding: 8px 14px;
+      font-size: .9rem;
+      outline: none;
+      width: 200px;
+    }
+
+    .search-box button {
+      background: none;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      color: var(--gray);
+    }
+
+    .view-toggle {
+      display: flex;
+      gap: 4px;
+    }
+
+    .view-btn {
+      width: 36px;
+      height: 36px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: #fff;
+      transition: .2s;
+    }
+
+    .view-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    /* LIST VIEW */
+    .events-section {
+      padding: 40px 80px 80px;
+    }
+
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .event-item {
+      display: grid;
+      grid-template-columns: 90px 1fr auto;
+      align-items: center;
+      gap: 28px;
+      padding: 28px;
+      border: 2px solid #f0f0f0;
+      border-radius: 14px;
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .event-item:hover {
+      border-color: var(--orange);
+      box-shadow: 0 6px 28px rgba(255, 87, 34, .12);
+      transform: translateY(-2px);
+    }
+
+    .event-item.featured {
+      border-color: var(--orange);
+      background: #fff9f7;
+    }
+
+    .event-date {
+      text-align: center;
+    }
+
+    .event-date .day {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      color: var(--orange);
+      line-height: 1;
+    }
+
+    .event-date .month {
+      font-size: .8rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .event-info .event-title {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 1rem;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .event-info .event-time {
+      font-size: .85rem;
+      color: var(--gray);
+      margin-bottom: 4px;
+    }
+
+    .event-info .event-type {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--orange);
+      background: var(--pink-bg);
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .btn-view {
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: .2s;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 2px solid #ddd;
+      color: var(--text);
+    }
+
+    .btn-outline:hover,
+    .btn-filled:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-filled {
+      background: var(--orange);
+      border: 2px solid var(--orange);
+      color: #fff;
+    }
+
+    /* GRID VIEW */
+    .events-grid {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+
+    .event-card {
+      border: 2px solid #f0f0f0;
+      border-radius: 14px;
+      padding: 28px;
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .event-card:hover {
+      border-color: var(--orange);
+      box-shadow: var(--card-shadow);
+      transform: translateY(-4px);
+    }
+
+    .event-card.featured {
+      border-color: var(--orange);
+      background: #fff9f7;
+    }
+
+    .ec-date {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .ec-day {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--orange);
+    }
+
+    .ec-month {
+      font-size: .85rem;
+      color: var(--gray);
+      font-weight: 600;
+    }
+
+    .ec-time {
+      font-size: .8rem;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+
+    .ec-title {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: .95rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .ec-type {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--orange);
+      background: var(--pink-bg);
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    .ec-btn {
+      width: 100%;
+      background: none;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .ec-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .ec-btn.filled {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 2px solid #e0e0e0;
+      background: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .2s;
+    }
+
+    .page-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .page-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    .page-btn.next {
+      width: auto;
+      padding: 0 16px;
+      gap: 4px;
+    }
+
+    /* SUBSCRIBE */
+    .subscribe {
+      background: var(--pink-bg);
+      padding: 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .subscribe h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      color: var(--dark);
+      margin-bottom: 32px;
+    }
+
+    .sub-form {
+      display: flex;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .sub-form input {
+      flex: 1;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .sub-form input:focus {
+      border-color: var(--orange);
+    }
+
+    .sub-form button {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1A1A2E;
+      color: #fff;
+      padding: 60px 80px 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: #aab;
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      text-decoration: none;
+      font-size: .8rem;
+    }
+
+    footer h4 {
+      font-size: .85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer ul li {
+      margin-bottom: 10px;
+    }
+
+    footer ul a {
+      color: #aab;
+      text-decoration: none;
+      font-size: .9rem;
+    }
+
+    footer ul a:hover {
+      color: #fff;
+    }
+
+    .sub-footer-input {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .sub-footer-input input {
+      flex: 1;
+      background: rgba(255, 255, 255, .1);
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: #fff;
+      font-size: .9rem;
+      outline: none;
+    }
+
+    .sub-footer-input button {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      padding-top: 24px;
+      text-align: center;
+      color: #aab;
+      font-size: .85rem;
+    }
+  
+        .btn-login {
+            background: none;
+            border: none;
+            color: var(--text, #333);
+            font-size: .9rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 9px 16px;
+            transition: color .2s;
+        }
+        .btn-login:hover { color: #FF5722; }
+
+        /* ===== AUTH MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active { display: flex !important; }
+        .modal-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px 36px 32px;
+            width: 400px;
+            max-width: 95vw;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .modal-close {
+            position: absolute; top: 14px; right: 18px;
+            background: none; border: none;
+            font-size: 1.2rem; cursor: pointer; color: #aaa;
+        }
+        .modal-close:hover { color: #333; }
+        .modal-title { font-size: 1.6rem; font-weight: 700; color: #1a1a2e; text-align: center; margin-bottom: 6px; }
+        .modal-sub { font-size: .82rem; color: #888; text-align: center; margin-bottom: 22px; line-height: 1.5; }
+        .modal-label { font-size: .82rem; font-weight: 600; color: #1a1a2e; margin-bottom: 5px; display: block; }
+        .modal-input {
+            width: 100%; border: 1.5px solid #e0e0e0; border-radius: 6px;
+            padding: 10px 14px; font-size: .9rem; color: #1a1a2e;
+            outline: none; transition: border .2s; box-sizing: border-box;
+            display: block; margin-bottom: 14px; font-family: inherit;
+        }
+        .modal-input:focus { border-color: #FF5722; }
+        .modal-input-wrap { position: relative; margin-bottom: 14px; }
+        .modal-input-wrap .modal-input { padding-right: 40px; margin-bottom: 0; }
+        .modal-eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #bbb; font-size: .85rem; padding: 0; }
+        .modal-row { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 6px; font-size: .82rem; }
+        .modal-remember { display: flex; align-items: center; gap: 6px; color: #555; cursor: pointer; }
+        .modal-remember input { accent-color: #FF5722; }
+        .modal-forgot { color: #FF5722; text-decoration: none; font-size: .82rem; }
+        .modal-btn { width: 100%; background: #FF5722; color: #fff; border: none; padding: 13px; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background .2s; font-family: inherit; }
+        .modal-btn:hover { background: #FF7043; }
+        .modal-switch { text-align: center; margin-top: 14px; font-size: .83rem; color: #888; }
+        .modal-switch a { color: #FF5722; text-decoration: none; font-weight: 600; }
+        .modal-divider { text-align: center; color: #aaa; font-size: .78rem; margin: 16px 0 12px; position: relative; }
+        .modal-divider::before, .modal-divider::after { content: ''; position: absolute; top: 50%; width: 36%; height: 1px; background: #eee; }
+        .modal-divider::before { left: 0; } .modal-divider::after { right: 0; }
+        .modal-socials { display: flex; justify-content: center; gap: 10px; }
+        .modal-social-btn { width: 38px; height: 38px; border: 1.5px solid #e0e0e0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .82rem; font-weight: 700; color: #555; background: none; cursor: pointer; transition: .2s; }
+        .modal-social-btn:hover { border-color: #FF5722; color: #FF5722; }
+        .mfield { margin-bottom: 14px; }
+
+    </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">CREATE<span>X</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">About Us</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contacts</a></li>
+    </ul>
+    <div class="nav-right">
+            <button class="btn-consult">Get consultation</button>
+            <button class="btn-login" onclick="openModal('modalSignIn')">Log in / Register</button>
+        </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="deco deco1"></div>
+    <div class="deco deco2"></div>
+    <div class="page-label">OUR EVENTS</div>
+    <h1>Lectures, workshops & master-classes</h1>
+  </section>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <span class="toolbar-label">Event category</span>
+      <select>
+        <option>all themes</option>
+        <option>Workshop</option>
+        <option>Master-class</option>
+        <option>Lecture</option>
+      </select>
+    </div>
+    <div class="toolbar-group">
+      <span class="toolbar-label">Sort by</span>
+      <select>
+        <option>newest</option>
+        <option>oldest</option>
+        <option>popular</option>
+      </select>
+    </div>
+    <div class="toolbar-group">
+      <span class="toolbar-label">Show</span>
+      <select>
+        <option>9</option>
+        <option>12</option>
+        <option>18</option>
+      </select>
+      <span class="toolbar-label">events per page</span>
+    </div>
+    <div class="toolbar-right">
+      <div class="search-box">
+        <input type="text" placeholder="Search event...">
+        <button></button>
+      </div>
+      <div class="view-toggle">
+        <button class="view-btn active" id="listBtn">☰</button>
+        <button class="view-btn" id="gridBtn">⊞</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="events-section">
+    <!-- LIST VIEW -->
+    <div class="events-list" id="listView">
+      <div class="event-item">
+        <div class="event-date">
+          <div class="day">05</div>
+          <div class="month">August</div>
+        </div>
+        <div class="event-info">
+          <div class="event-title">Formation of the organizational structure of the company in the face of uncertainty.
+          </div>
+          <div class="event-time">11:00 – 14:00</div>
+          <span class="event-type">Online master-class</span>
+        </div>
+        <button class="btn-view btn-outline">View more</button>
+      </div>
+      <div class="event-item">
+        <div class="event-date">
+          <div class="day">24</div>
+          <div class="month">July</div>
+        </div>
+        <div class="event-info">
+          <div class="event-title">Building a customer service department. Best Practices.</div>
+          <div class="event-time">11:00 – 12:30</div>
+          <span class="event-type">Online lecture</span>
+        </div>
+        <button class="btn-view btn-outline">View more</button>
+      </div>
+      <div class="event-item featured">
+        <div class="event-date">
+          <div class="day">16</div>
+          <div class="month">July</div>
+        </div>
+        <div class="event-info">
+          <div class="event-title">How to apply methods of speculative design in practice. Worldbuilding prototyping.
+          </div>
+          <div class="event-time">10:00 – 13:00</div>
+          <span class="event-type">Online workshop</span>
+        </div>
+        <button class="btn-view btn-filled">View more</button>
+      </div>
+      <div class="event-item">
+        <div class="event-date">
+          <div class="day">10</div>
+          <div class="month">July</div>
+        </div>
+        <div class="event-info">
+          <div class="event-title">Find and evaluate: search and assessment tools for candidates.</div>
+          <div class="event-time">9:00 – 14:00</div>
+          <span class="event-type">Online workshop</span>
+        </div>
+        <button class="btn-view btn-outline">View more</button>
+      </div>
+      <div class="event-item">
+        <div class="event-date">
+          <div class="day">27</div>
+          <div class="month">June</div>
+        </div>
+        <div class="event-info">
+          <div class="event-title">Connection to Microsoft Excel and Google Sheets, Data Visualization in Power BI.
+          </div>
+          <div class="event-time">15:00 – 19:00</div>
+          <span class="event-type">Online master-class</span>
+        </div>
+        <button class="btn-view btn-outline">View more</button>
+      </div>
+      <div class="event-item">
+        <div class="event-date">
+          <div class="day">15</div>
+          <div class="month">June</div>
+        </div>
+        <div class="event-info">
+          <div class="event-title">Marketing or growth hacking: main differences and what business needs.</div>
+          <div class="event-time">10:00 – 12:00</div>
+          <span class="event-type">Online lecture</span>
+        </div>
+        <button class="btn-view btn-outline">View more</button>
+      </div>
+      <div class="event-item">
+        <div class="event-date">
+          <div class="day">02</div>
+          <div class="month">June</div>
+        </div>
+        <div class="event-info">
+          <div class="event-title">How to brief a client and present your design to approve it from the first show.
+          </div>
+          <div class="event-time">11:00 – 13:00</div>
+          <span class="event-type">Online lecture</span>
+        </div>
+        <button class="btn-view btn-outline">View more</button>
+      </div>
+      <div class="event-item">
+        <div class="event-date">
+          <div class="day">29</div>
+          <div class="month">May</div>
+        </div>
+        <div class="event-info">
+          <div class="event-title">Who is a project manager and do I want to be PM?</div>
+          <div class="event-time">11:00 – 12:00</div>
+          <span class="event-type">Online lecture</span>
+        </div>
+        <button class="btn-view btn-outline">View more</button>
+      </div>
+      <div class="event-item">
+        <div class="event-date">
+          <div class="day">18</div>
+          <div class="month">May</div>
+        </div>
+        <div class="event-info">
+          <div class="event-title">The company's business page as an additional tool to support the announcement of
+            vacancies.</div>
+          <div class="event-time">10:00 – 12:00</div>
+          <span class="event-type">Online lecture</span>
+        </div>
+        <button class="btn-view btn-outline">View more</button>
+      </div>
+    </div>
+
+    <!-- GRID VIEW (hidden by default) -->
+    <div class="events-grid" id="gridView">
+      <div class="event-card">
+        <div class="ec-date"><span class="ec-day">05</span><span class="ec-month">Aug</span></div>
+        <div class="ec-time">11:00 – 14:00</div>
+        <div class="ec-title">Formation of the organizational structure of the company in the face of uncertainty.</div>
+        <span class="ec-type">Online master-class</span><br><br>
+        <button class="ec-btn">View more</button>
+      </div>
+      <div class="event-card">
+        <div class="ec-date"><span class="ec-day">24</span><span class="ec-month">Jul</span></div>
+        <div class="ec-time">11:00 – 12:30</div>
+        <div class="ec-title">Building a customer service department. Best Practices.</div>
+        <span class="ec-type">Online lecture</span><br><br>
+        <button class="ec-btn">View more</button>
+      </div>
+      <div class="event-card featured">
+        <div class="ec-date"><span class="ec-day">16</span><span class="ec-month">Jul</span></div>
+        <div class="ec-time">10:00 – 13:00</div>
+        <div class="ec-title">How to apply methods of speculative design in practice. Worldbuilding prototyping.</div>
+        <span class="ec-type">Online workshop</span><br><br>
+        <button class="ec-btn filled">View more</button>
+      </div>
+      <div class="event-card">
+        <div class="ec-date"><span class="ec-day">10</span><span class="ec-month">Jul</span></div>
+        <div class="ec-time">9:00 – 14:00</div>
+        <div class="ec-title">Find and evaluate: search and assessment tools for candidates.</div>
+        <span class="ec-type">Online workshop</span><br><br>
+        <button class="ec-btn">View more</button>
+      </div>
+      <div class="event-card">
+        <div class="ec-date"><span class="ec-day">27</span><span class="ec-month">Jun</span></div>
+        <div class="ec-time">15:00 – 19:00</div>
+        <div class="ec-title">Connection to Microsoft Excel and Google Sheets, Data Visualization in Power BI.</div>
+        <span class="ec-type">Online master-class</span><br><br>
+        <button class="ec-btn">View more</button>
+      </div>
+      <div class="event-card">
+        <div class="ec-date"><span class="ec-day">15</span><span class="ec-month">Jun</span></div>
+        <div class="ec-time">10:00 – 12:00</div>
+        <div class="ec-title">Marketing or growth hacking: main differences and what business needs.</div>
+        <span class="ec-type">Online lecture</span><br><br>
+        <button class="ec-btn">View more</button>
+      </div>
+      <div class="event-card">
+        <div class="ec-date"><span class="ec-day">02</span><span class="ec-month">Jun</span></div>
+        <div class="ec-time">11:00 – 13:00</div>
+        <div class="ec-title">How to brief a client and present your design to approve it from the first show.</div>
+        <span class="ec-type">Online lecture</span><br><br>
+        <button class="ec-btn">View more</button>
+      </div>
+      <div class="event-card">
+        <div class="ec-date"><span class="ec-day">29</span><span class="ec-month">May</span></div>
+        <div class="ec-time">11:00 – 12:00</div>
+        <div class="ec-title">Who is a project manager and do I want to be PM?</div>
+        <span class="ec-type">Online lecture</span><br><br>
+        <button class="ec-btn">View more</button>
+      </div>
+      <div class="event-card">
+        <div class="ec-date"><span class="ec-day">18</span><span class="ec-month">May</span></div>
+        <div class="ec-time">10:00 – 12:00</div>
+        <div class="ec-title">The company's business page as an additional tool to support the announcement of
+          vacancies.</div>
+        <span class="ec-type">Online lecture</span><br><br>
+        <button class="ec-btn">View more</button>
+      </div>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">4</button>
+      <button class="page-btn next">Next →</button>
+    </div>
+  </section>
+
+  <section class="subscribe">
+    <div
+      style="font-size:.8rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">
+      DON'T MISS ANYTHING</div>
+    <h2>Subscribe to the Createx School<br>announcements</h2>
+    <div class="sub-form">
+      <input type="email" placeholder="Your working email">
+      <button>Subscribe</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff;margin-bottom:16px;">CREATE<span style="color:var(--orange)">X</span></div>
+        <p>Createx Online School is a leader in online studying. We have lots of courses and programs from the main
+          market experts.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">f</a><a class="social-btn" href="#">t</a>
+          <a class="social-btn" href="#">y</a><a class="social-btn" href="#">in</a>
+        </div>
+      </div>
+      <div>
+        <h4>SITE MAP</h4>
+        <ul>
+          <li><a href="index.html">About Us</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contacts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>COURSES</h4>
+        <ul>
+          <li><a href="#">Marketing</a></li>
+          <li><a href="#">Management</a></li>
+          <li><a href="#">HR & Recruiting</a></li>
+          <li><a href="#">Design</a></li>
+          <li><a href="#">Development</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>CONTACT US</h4>
+        <ul>
+          <li style="color:#aab;font-size:.9rem;margin-bottom:10px;"> (405) 555-0128</li>
+          <li style="color:#aab;font-size:.9rem;">✉ hello@createx.com</li>
+        </ul>
+      </div>
+      <div>
+        <h4>NEWSLETTER</h4>
+        <p style="color:#aab;font-size:.85rem;margin-bottom:12px;">Subscribe to receive updates.</p>
+        <div class="sub-footer-input"><input type="email" placeholder="Email"><button>→</button></div>
+      </div>
+    </div>
+    <div class="footer-bottom">© All rights reserved. Createx Online School 2024</div>
+  </footer>
+
+  <script>
+    const listBtn = document.getElementById('listBtn'), gridBtn = document.getElementById('gridBtn'), listView = document.getElementById('listView'), gridView = document.getElementById('gridView');
+    listBtn.addEventListener('click', () => { listView.style.display = 'flex'; gridView.style.display = 'none'; listBtn.classList.add('active'); gridBtn.classList.remove('active'); });
+    gridBtn.addEventListener('click', () => { listView.style.display = 'none'; gridView.style.display = 'grid'; gridBtn.classList.add('active'); listBtn.classList.remove('active'); });
+    document.querySelectorAll('.page-btn').forEach(btn => { btn.addEventListener('click', function () { document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active')); if (!this.classList.contains('next')) this.classList.add('active'); }); });
+  </script>
+
+    <!-- SIGN IN MODAL -->
+    <div class="modal-overlay" id="modalSignIn">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('modalSignIn')">&#10005;</button>
+            <div class="modal-title">Sign in</div>
+            <div class="modal-sub">Sign in to your account using email and password<br>provided during registration.</div>
+            <label class="modal-label">Email</label>
+            <input class="modal-input" type="email" id="si-email" placeholder="Your working email">
+            <label class="modal-label">Password</label>
+            <div class="modal-input-wrap">
+                <input class="modal-input" type="password" id="si-pass" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;">
+                <button class="modal-eye" type="button" onclick="togglePass('si-pass')">&#128065;</button>
+            </div>
+            <div class="modal-row">
+                <label class="modal-remember"><input type="checkbox"> Keep me signed in</label>
+                <a class="modal-forgot" href="#">Forgot password?</a>
+            </div>
+            <div id="si-error" style="color:#e53935;font-size:.82rem;margin-bottom:10px;min-height:18px;text-align:center;"></div>
+            <button class="modal-btn" type="button" onclick="handleSignIn()">Sign in</button>
+            <div class="modal-switch">Don't have an account? <a href="#" onclick="event.preventDefault();switchModal('modalSignIn','modalSignUp')">Sign up</a></div>
+            <div class="modal-divider">Or sign in with</div>
+            <div class="modal-socials">
+                <button class="modal-social-btn" type="button">f</button>
+                <button class="modal-social-btn" type="button">G</button>
+                <button class="modal-social-btn" type="button">t</button>
+                <button class="modal-social-btn" type="button">in</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGN UP MODAL -->
+    <div class="modal-overlay" id="modalSignUp">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('modalSignUp')">&#10005;</button>
+            <div class="modal-title">Sign up</div>
+            <div class="modal-sub">Registration takes less than a minute but gives you<br>full control over your studying.</div>
+            <div class="mfield">
+                <label class="modal-label">Full Name</label>
+                <input class="modal-input" type="text" id="su-name" placeholder="Your full name" style="margin-bottom:0">
+            </div>
+            <div class="mfield">
+                <label class="modal-label">Email</label>
+                <input class="modal-input" type="email" id="su-email" placeholder="Your working email" style="margin-bottom:0">
+            </div>
+            <div class="mfield">
+                <label class="modal-label">Password</label>
+                <div class="modal-input-wrap" style="margin-bottom:0">
+                    <input class="modal-input" type="password" id="su-pass" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;">
+                    <button class="modal-eye" type="button" onclick="togglePass('su-pass')">&#128065;</button>
+                </div>
+            </div>
+            <div class="mfield">
+                <label class="modal-label">Confirm Password</label>
+                <div class="modal-input-wrap" style="margin-bottom:0">
+                    <input class="modal-input" type="password" id="su-pass2" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;">
+                    <button class="modal-eye" type="button" onclick="togglePass('su-pass2')">&#128065;</button>
+                </div>
+            </div>
+            <label class="modal-remember" style="margin:12px 0 16px;display:flex;gap:6px;"><input type="checkbox"> Remember me</label>
+            <div id="su-error" style="color:#e53935;font-size:.82rem;margin-bottom:10px;min-height:18px;text-align:center;"></div>
+            <button class="modal-btn" type="button" onclick="handleSignUp()">Sign up</button>
+            <div class="modal-switch">Already have an account? <a href="#" onclick="event.preventDefault();switchModal('modalSignUp','modalSignIn')">Sign in</a></div>
+            <div class="modal-divider">Or sign up with</div>
+            <div class="modal-socials">
+                <button class="modal-social-btn" type="button">f</button>
+                <button class="modal-social-btn" type="button">G</button>
+                <button class="modal-social-btn" type="button">t</button>
+                <button class="modal-social-btn" type="button">in</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ===== AUTH LOGIC =====
+    function openModal(id) {
+        var el = document.getElementById(id);
+        if (el) { el.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    }
+    function closeModal(id) {
+        var el = document.getElementById(id);
+        if (el) { el.classList.remove('active'); document.body.style.overflow = ''; }
+    }
+    function switchModal(from, to) {
+        closeModal(from);
+        setTimeout(function(){ openModal(to); }, 200);
+    }
+    function togglePass(id) {
+        var el = document.getElementById(id);
+        if (el) el.type = el.type === 'password' ? 'text' : 'password';
+    }
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('modal-overlay')) {
+            closeModal(e.target.id);
+        }
+    });
+
+    // ===== SIGN UP =====
+    function handleSignUp() {
+        var name     = document.getElementById('su-name').value.trim();
+        var email    = document.getElementById('su-email').value.trim();
+        var pass     = document.getElementById('su-pass').value;
+        var pass2    = document.getElementById('su-pass2').value;
+        var errEl    = document.getElementById('su-error');
+
+        if (!name || !email || !pass || !pass2) {
+            errEl.textContent = 'Fill in all the fields!'; return;
+        }
+        if (pass !== pass2) {
+            errEl.textContent = 'The passwords did not match!'; return;
+        }
+        if (pass.length < 6) {
+            errEl.textContent = 'The password must be at least 6 characters long!'; return;
+        }
+
+        // Check if email already exists
+        var users = JSON.parse(localStorage.getItem('crx_users') || '[]');
+        var exists = users.find(function(u){ return u.email === email; });
+        if (exists) {
+            errEl.textContent = 'This email is already registered!'; return;
+        }
+
+        // Save user
+        users.push({ name: name, email: email, pass: pass });
+        localStorage.setItem('crx_users', JSON.stringify(users));
+
+        errEl.textContent = '';
+        closeModal('modalSignUp');
+        // Clear fields
+        document.getElementById('su-name').value = '';
+        document.getElementById('su-email').value = '';
+        document.getElementById('su-pass').value = '';
+        document.getElementById('su-pass2').value = '';
+
+        // Redirect to index (About Us)
+        window.location.href = 'index.html';
+    }
+
+    // ===== SIGN IN =====
+    function handleSignIn() {
+        var email  = document.getElementById('si-email').value.trim();
+        var pass   = document.getElementById('si-pass').value;
+        var errEl  = document.getElementById('si-error');
+
+        if (!email || !pass) {
+            errEl.textContent = 'Enter your email and password!'; return;
+        }
+
+        var users = JSON.parse(localStorage.getItem('crx_users') || '[]');
+        var user  = users.find(function(u){ return u.email === email && u.pass === pass; });
+
+        if (!user) {
+            errEl.textContent = 'Incorrect email or password!'; return;
+        }
+
+        errEl.textContent = '';
+        // Save session
+        localStorage.setItem('crx_session', JSON.stringify({ name: user.name, email: user.email }));
+        closeModal('modalSignIn');
+        window.location.href = 'index.html';
+    }
+    </script>
+
+</body>
+
+</html>

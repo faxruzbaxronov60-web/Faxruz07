@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses – Createx</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --orange: #FF5722;
+      --orange-light: #FF7043;
+      --pink-bg: #FFF0EC;
+      --dark: #1A1A2E;
+      --text: #3D3D5C;
+      --gray: #8B8FA8;
+      --white: #fff;
+      --yellow: #FFD54F;
+      --card-shadow: 0 4px 24px rgba(0, 0, 0, .08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: #fff;
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 80px;
+      height: 70px;
+      background: #fff;
+      border-bottom: 1px solid #f0f0f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--dark);
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: .95rem;
+      font-weight: 500;
+      transition: .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--orange);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .btn-consult {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn-login {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: .9rem;
+      cursor: pointer;
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: var(--pink-bg);
+      padding: 60px 80px;
+      text-align: center;
+    }
+
+    .page-label {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .page-hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      color: var(--dark);
+    }
+
+    /* FILTERS */
+    .filters {
+      padding: 40px 80px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      border: 2px solid #e0e0e0;
+      background: #fff;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: .9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .filter-tab:hover,
+    .filter-tab.active {
+      background: var(--orange);
+      color: #fff;
+      border-color: var(--orange);
+    }
+
+    .filter-tab span {
+      background: #e0e0e0;
+      border-radius: 10px;
+      padding: 1px 7px;
+      font-size: .75rem;
+      margin-left: 4px;
+    }
+
+    .filter-tab.active span {
+      background: rgba(255, 255, 255, .3);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: .2s;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--orange);
+    }
+
+    .search-box input {
+      border: none;
+      padding: 10px 16px;
+      font-size: .9rem;
+      outline: none;
+      width: 220px;
+    }
+
+    .search-box button {
+      background: none;
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      color: var(--gray);
+    }
+
+    /* COURSES GRID */
+    .courses-section {
+      padding: 20px 80px 80px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+
+    .course-card {
+      border: 1px solid #f0f0f0;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--card-shadow);
+    }
+
+    .course-img {
+      height: 220px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+
+    }
+
+    .course-img .tutor-img {
+      font-size: 5rem;
+      position: absolute;
+      bottom: 0;
+      right: 20px;
+    }
+
+    .course-img.y {
+      background: var(--yellow);
+    }
+
+    .course-img.o {
+      background: var(--yellow);
+    }
+
+    .course-img.b {
+      background: var(--yellow);
+    }
+
+    .course-img.g {
+      background: var(--yellow);
+    }
+
+    .course-img.p {
+      background: var(--yellow);
+    }
+
+    .course-img.lb {
+      background: var(--yellow);
+    }
+
+    .course-body {
+      padding: 22px;
+    }
+
+    .course-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: .75rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .tag-m {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+
+    .tag-mg {
+      background: #E3F2FD;
+      color: #1565C0;
+    }
+
+    .tag-hr {
+      background: #F3E5F5;
+      color: #6A1B9A;
+    }
+
+    .tag-d {
+      background: #FFF8E1;
+      color: #F57F17;
+    }
+
+    .tag-dev {
+      background: #E8EAF6;
+      color: #283593;
+    }
+
+    .course-title {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 1rem;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .course-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .course-price {
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .course-tutor {
+      color: var(--gray);
+      font-size: .85rem;
+    }
+
+    /* LOAD MORE */
+    .load-more {
+      text-align: center;
+      padding-bottom: 60px;
+    }
+
+    .btn-load {
+      background: none;
+      border: 2px solid #ddd;
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .95rem;
+    }
+
+    .btn-load:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      background: #f8f8fc;
+      padding: 80px;
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .testimonials h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      color: var(--dark);
+      margin-bottom: 40px;
+    }
+
+    .testi-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 700px;
+      margin: 0 auto;
+      box-shadow: var(--card-shadow);
+    }
+
+    .testi-quote {
+      font-size: 3rem;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .testi-text {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .testi-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .testi-name {
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .testi-pos {
+      font-size: .85rem;
+      color: var(--gray);
+    }
+
+    .testi-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ddd;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--orange);
+    }
+
+    /* CERTIFICATE */
+    .cert {
+      background: #1A1A2E;
+      padding: 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .cert-text {
+      color: #fff;
+    }
+
+    .cert-label {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .cert-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .cert-text p {
+      color: #aab;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .cert-partners {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .partner-badge {
+      background: rgba(255, 255, 255, .1);
+      border-radius: 8px;
+      padding: 8px 16px;
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    .cert-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .cert-card-title {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+
+    .cert-card p {
+      font-size: .8rem;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+
+    .cert-name {
+      font-size: 1.6rem;
+      font-family: 'DM Serif Display', serif;
+      color: var(--dark);
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .cert-deco {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .cert-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+    }
+
+    /* SUBSCRIBE */
+    .subscribe {
+      background: var(--pink-bg);
+      padding: 80px;
+      text-align: center;
+    }
+
+    .subscribe h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      color: var(--dark);
+      margin-bottom: 32px;
+    }
+
+    .sub-form {
+      display: flex;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .sub-form input {
+      flex: 1;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      outline: none;
+      transition: .2s;
+    }
+
+    .sub-form input:focus {
+      border-color: var(--orange);
+    }
+
+    .sub-form button {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1A1A2E;
+      color: #fff;
+      padding: 60px 80px 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand .logo {
+      color: #fff;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      color: #aab;
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      text-decoration: none;
+      font-size: .8rem;
+    }
+
+    .social-btn:hover {
+      background: var(--orange);
+    }
+
+    footer h4 {
+      font-size: .85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer ul li {
+      margin-bottom: 10px;
+    }
+
+    footer ul a {
+      color: #aab;
+      text-decoration: none;
+      font-size: .9rem;
+      transition: .2s;
+    }
+
+    footer ul a:hover {
+      color: #fff;
+    }
+
+    .sub-footer-input {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .sub-footer-input input {
+      flex: 1;
+      background: rgba(255, 255, 255, .1);
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: #fff;
+      font-size: .9rem;
+      outline: none;
+    }
+
+    .sub-footer-input button {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      padding-top: 24px;
+      text-align: center;
+      color: #aab;
+      font-size: .85rem;
+    }
+  
+        .btn-login {
+            background: none;
+            border: none;
+            color: var(--text, #333);
+            font-size: .9rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 9px 16px;
+            transition: color .2s;
+        }
+        .btn-login:hover { color: #FF5722; }
+
+        /* ===== AUTH MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active { display: flex !important; }
+        .modal-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px 36px 32px;
+            width: 400px;
+            max-width: 95vw;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .modal-close {
+            position: absolute; top: 14px; right: 18px;
+            background: none; border: none;
+            font-size: 1.2rem; cursor: pointer; color: #aaa;
+        }
+        .modal-close:hover { color: #333; }
+        .modal-title { font-size: 1.6rem; font-weight: 700; color: #1a1a2e; text-align: center; margin-bottom: 6px; }
+        .modal-sub { font-size: .82rem; color: #888; text-align: center; margin-bottom: 22px; line-height: 1.5; }
+        .modal-label { font-size: .82rem; font-weight: 600; color: #1a1a2e; margin-bottom: 5px; display: block; }
+        .modal-input {
+            width: 100%; border: 1.5px solid #e0e0e0; border-radius: 6px;
+            padding: 10px 14px; font-size: .9rem; color: #1a1a2e;
+            outline: none; transition: border .2s; box-sizing: border-box;
+            display: block; margin-bottom: 14px; font-family: inherit;
+        }
+        .modal-input:focus { border-color: #FF5722; }
+        .modal-input-wrap { position: relative; margin-bottom: 14px; }
+        .modal-input-wrap .modal-input { padding-right: 40px; margin-bottom: 0; }
+        .modal-eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #bbb; font-size: .85rem; padding: 0; }
+        .modal-row { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 6px; font-size: .82rem; }
+        .modal-remember { display: flex; align-items: center; gap: 6px; color: #555; cursor: pointer; }
+        .modal-remember input { accent-color: #FF5722; }
+        .modal-forgot { color: #FF5722; text-decoration: none; font-size: .82rem; }
+        .modal-btn { width: 100%; background: #FF5722; color: #fff; border: none; padding: 13px; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background .2s; font-family: inherit; }
+        .modal-btn:hover { background: #FF7043; }
+        .modal-switch { text-align: center; margin-top: 14px; font-size: .83rem; color: #888; }
+        .modal-switch a { color: #FF5722; text-decoration: none; font-weight: 600; }
+        .modal-divider { text-align: center; color: #aaa; font-size: .78rem; margin: 16px 0 12px; position: relative; }
+        .modal-divider::before, .modal-divider::after { content: ''; position: absolute; top: 50%; width: 36%; height: 1px; background: #eee; }
+        .modal-divider::before { left: 0; } .modal-divider::after { right: 0; }
+        .modal-socials { display: flex; justify-content: center; gap: 10px; }
+        .modal-social-btn { width: 38px; height: 38px; border: 1.5px solid #e0e0e0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .82rem; font-weight: 700; color: #555; background: none; cursor: pointer; transition: .2s; }
+        .modal-social-btn:hover { border-color: #FF5722; color: #FF5722; }
+        .mfield { margin-bottom: 14px; }
+
+    </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">CREATE<span>X</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">About Us</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contacts</a></li>
+    </ul>
+    <div class="nav-right">
+            <button class="btn-consult">Get consultation</button>
+            <button class="btn-login" onclick="openModal('modalSignIn')">Log in / Register</button>
+        </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-label">ENJOY YOUR STUDYING!</div>
+    <h1>Our online courses</h1>
+  </section>
+
+  <div class="filters">
+    <div class="filter-tabs">
+      <button class="filter-tab active">All <span>17</span></button>
+      <button class="filter-tab">Marketing <span>5</span></button>
+      <button class="filter-tab">Management <span>3</span></button>
+      <button class="filter-tab">HR & Recruiting <span>2</span></button>
+      <button class="filter-tab">Design <span>4</span></button>
+      <button class="filter-tab">Development <span>3</span></button>
+    </div>
+    <div class="search-box">
+      <input type="text" placeholder="Search course...">
+      <button></button>
+    </div>
+  </div>
+
+  <section class="courses-section">
+    <section class="courses-section">
+      <div class="courses-grid">
+
+        <div class="course-card">
+          <div class="course-img y" style="display:flex; justify-content:center; align-items:center; height:200px;">
+            <img src="./Group 538.jpg" alt="" style="max-height:100%;">
+          </div>
+          <div class="course-body">
+            <span class="course-tag tag-m">Marketing</span>
+            <div class="course-title">The Ultimate Google Ads Training Course</div>
+            <div class="course-footer">
+              <div class="course-price">$100</div>
+              <div class="course-tutor">by Jerome Bell</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-img o" style="display:flex; justify-content:center; align-items:center; height:200px;">
+            <img src="./Group 538-3.jpg" alt="" style="max-height:100%;">
+          </div>
+          <div class="course-body">
+            <span class="course-tag tag-mg">Management</span>
+            <div class="course-title">Product Management Fundamentals</div>
+            <div class="course-footer">
+              <div class="course-price">$480</div>
+              <div class="course-tutor">by Marvin McKinney</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-img b" style="display:flex; justify-content:center; align-items:center; height:200px;">
+            <img src="./Group 538-1.jpg" alt="" style="max-height:100%;">
+          </div>
+          <div class="course-body">
+            <span class="course-tag tag-hr">HR & Recruiting</span>
+            <div class="course-title">HR Management and Analytics</div>
+            <div class="course-footer">
+              <div class="course-price">$200</div>
+              <div class="course-tutor">by Leslie Alexander Li</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-img g" style="display:flex; justify-content:center; align-items:center; height:200px;">
+            <img src="./Group 538-6.jpg" alt="" style="max-height:100%;">
+          </div>
+          <div class="course-body">
+            <span class="course-tag tag-m">Marketing</span>
+            <div class="course-title">Brand Management & PR Communications</div>
+            <div class="course-footer">
+              <div class="course-price">$530</div>
+              <div class="course-tutor">by Kristin Watson</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-img p" style="display:flex; justify-content:center; align-items:center; height:200px;">
+            <img src="./Group 538-5.jpg" alt="" style="max-height:100%;">
+          </div>
+          <div class="course-body">
+            <span class="course-tag tag-d">Design</span>
+            <div class="course-title">Graphic Design Basic</div>
+            <div class="course-footer">
+              <div class="course-price">$500</div>
+              <div class="course-tutor">by Guy Hawkins</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-img lb" style="display:flex; justify-content:center; align-items:center; height:200px;">
+            <img src="./Group 538-8.jpg" alt="" style="max-height:100%;">
+          </div>
+          <div class="course-body">
+            <span class="course-tag tag-mg">Management</span>
+            <div class="course-title">Business Development Management</div>
+            <div class="course-footer">
+              <div class="course-price">$400</div>
+              <div class="course-tutor">by Dianne Russell</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-img"
+            style="background: var(--yellow);display:flex; justify-content:center; align-items:center; height:200px;">
+            <img src="./Group 538-4.jpg" alt="" style="max-height:100%;">
+          </div>
+          <div class="course-body">
+            <span class="course-tag tag-dev">Development</span>
+            <div class="course-title">Highload Software Architecture</div>
+            <div class="course-footer">
+              <div class="course-price">$600</div>
+              <div class="course-tutor">by Brooklyn Simmons</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-img"
+            style="background: var(--yellow); display:flex; justify-content:center; align-items:center; height:200px;">
+            <img src="./Group 538-2.jpg" alt="" style="max-height:100%;">
+          </div>
+          <div class="course-body">
+            <span class="course-tag tag-hr">HR & Recruiting</span>
+            <div class="course-title">Human Resources – Selection and Recruitment</div>
+            <div class="course-footer">
+              <div class="course-price">$150</div>
+              <div class="course-tutor">by Kathryn Murphy</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-img"
+            style="background: var(--yellow); display:flex; justify-content:center; align-items:center; height:200px;">
+            <img src="./Group 538-7.jpg" alt="" style="max-height:100%;">
+          </div>
+          <div class="course-body">
+            <span class="course-tag tag-d">Design</span>
+            <div class="course-title">User Experience. Human-centered Design</div>
+            <div class="course-footer">
+              <div class="course-price">$240</div>
+              <div class="course-tutor">by Cody Fisher</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="load-more">
+      <button class="btn-load">↻ Load more</button>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="section-label">TESTIMONIALS</div>
+    <h2>What our students say</h2>
+    <div class="testi-card">
+      <div class="testi-quote">❝</div>
+      <div class="testi-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Justo, amet lectus quam viverra
+        mus lobortis fermentum amet, as. Pulvinar neque pharetra arcu diam maecenas diam integer.</div>
+      <div class="testi-author">
+        <div class="testi-avatar"><img style="border-radius: 50%; width: 50px;" src="./user.jpg" alt=""></div>
+        <div>
+          <div class="testi-name">Eleanor Pena</div>
+          <div class="testi-pos">Product, Course Graduate</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </section>
+
+  <section class="cert">
+    <div class="cert-text">
+      <div class="cert-label">CREATEX CERTIFICATE</div>
+      <h2>Your expertise will be confirmed</h2>
+      <p>We are accredited by international professional organisations and institutes. Our certificates are recognized
+        worldwide.</p>
+      <div class="cert-partners">
+        <span class="partner-badge">Del Mar Strategy</span>
+        <span class="partner-badge">Central Consulting</span>
+        <span class="partner-badge">National</span>
+      </div>
+    </div>
+    <img src="/CERTIFICATE.jpg" alt="">
+  </section>
+
+  <section class="subscribe">
+    <div class="section-label">DON'T MISS ANYTHING</div>
+    <h2>Subscribe to the Createx School<br>announcements</h2>
+    <div class="sub-form">
+      <input type="email" placeholder="Your working email">
+      <button>Subscribe</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">CREATE<span style="color:var(--orange)">X</span></span>
+        <p>Createx Online School is a leader in online studying. We have lots of courses and programs from the main
+          market experts.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">f</a>
+          <a class="social-btn" href="#">t</a>
+          <a class="social-btn" href="#">y</a>
+          <a class="social-btn" href="#">in</a>
+        </div>
+      </div>
+      <div>
+        <h4>SITE MAP</h4>
+        <ul>
+          <li><a href="index.html">About Us</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contacts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>COURSES</h4>
+        <ul>
+          <li><a href="#">Marketing</a></li>
+          <li><a href="#">Management</a></li>
+          <li><a href="#">HR & Recruiting</a></li>
+          <li><a href="#">Design</a></li>
+          <li><a href="#">Development</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>CONTACT US</h4>
+        <ul>
+          <li style="color:#aab;font-size:.9rem;margin-bottom:10px;"> (405) 555-0128</li>
+          <li style="color:#aab;font-size:.9rem;">✉ hello@createx.com</li>
+        </ul>
+      </div>
+      <div>
+        <h4>NEWSLETTER</h4>
+        <p style="color:#aab;font-size:.85rem;margin-bottom:12px;">Subscribe to receive updates from Createx.</p>
+        <div class="sub-footer-input">
+          <input type="email" placeholder="Email address">
+          <button>→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© All rights reserved. Createx Online School 2024</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+
+    <!-- SIGN IN MODAL -->
+    <div class="modal-overlay" id="modalSignIn">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('modalSignIn')">&#10005;</button>
+            <div class="modal-title">Sign in</div>
+            <div class="modal-sub">Sign in to your account using email and password<br>provided during registration.</div>
+            <label class="modal-label">Email</label>
+            <input class="modal-input" type="email" id="si-email" placeholder="Your working email">
+            <label class="modal-label">Password</label>
+            <div class="modal-input-wrap">
+                <input class="modal-input" type="password" id="si-pass" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;">
+                <button class="modal-eye" type="button" onclick="togglePass('si-pass')">&#128065;</button>
+            </div>
+            <div class="modal-row">
+                <label class="modal-remember"><input type="checkbox"> Keep me signed in</label>
+                <a class="modal-forgot" href="#">Forgot password?</a>
+            </div>
+            <div id="si-error" style="color:#e53935;font-size:.82rem;margin-bottom:10px;min-height:18px;text-align:center;"></div>
+            <button class="modal-btn" type="button" onclick="handleSignIn()">Sign in</button>
+            <div class="modal-switch">Don't have an account? <a href="#" onclick="event.preventDefault();switchModal('modalSignIn','modalSignUp')">Sign up</a></div>
+            <div class="modal-divider">Or sign in with</div>
+            <div class="modal-socials">
+                <button class="modal-social-btn" type="button">f</button>
+                <button class="modal-social-btn" type="button">G</button>
+                <button class="modal-social-btn" type="button">t</button>
+                <button class="modal-social-btn" type="button">in</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGN UP MODAL -->
+    <div class="modal-overlay" id="modalSignUp">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('modalSignUp')">&#10005;</button>
+            <div class="modal-title">Sign up</div>
+            <div class="modal-sub">Registration takes less than a minute but gives you<br>full control over your studying.</div>
+            <div class="mfield">
+                <label class="modal-label">Full Name</label>
+                <input class="modal-input" type="text" id="su-name" placeholder="Your full name" style="margin-bottom:0">
+            </div>
+            <div class="mfield">
+                <label class="modal-label">Email</label>
+                <input class="modal-input" type="email" id="su-email" placeholder="Your working email" style="margin-bottom:0">
+            </div>
+            <div class="mfield">
+                <label class="modal-label">Password</label>
+                <div class="modal-input-wrap" style="margin-bottom:0">
+                    <input class="modal-input" type="password" id="su-pass" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;">
+                    <button class="modal-eye" type="button" onclick="togglePass('su-pass')">&#128065;</button>
+                </div>
+            </div>
+            <div class="mfield">
+                <label class="modal-label">Confirm Password</label>
+                <div class="modal-input-wrap" style="margin-bottom:0">
+                    <input class="modal-input" type="password" id="su-pass2" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;">
+                    <button class="modal-eye" type="button" onclick="togglePass('su-pass2')">&#128065;</button>
+                </div>
+            </div>
+            <label class="modal-remember" style="margin:12px 0 16px;display:flex;gap:6px;"><input type="checkbox"> Remember me</label>
+            <div id="su-error" style="color:#e53935;font-size:.82rem;margin-bottom:10px;min-height:18px;text-align:center;"></div>
+            <button class="modal-btn" type="button" onclick="handleSignUp()">Sign up</button>
+            <div class="modal-switch">Already have an account? <a href="#" onclick="event.preventDefault();switchModal('modalSignUp','modalSignIn')">Sign in</a></div>
+            <div class="modal-divider">Or sign up with</div>
+            <div class="modal-socials">
+                <button class="modal-social-btn" type="button">f</button>
+                <button class="modal-social-btn" type="button">G</button>
+                <button class="modal-social-btn" type="button">t</button>
+                <button class="modal-social-btn" type="button">in</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ===== AUTH LOGIC =====
+    function openModal(id) {
+        var el = document.getElementById(id);
+        if (el) { el.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    }
+    function closeModal(id) {
+        var el = document.getElementById(id);
+        if (el) { el.classList.remove('active'); document.body.style.overflow = ''; }
+    }
+    function switchModal(from, to) {
+        closeModal(from);
+        setTimeout(function(){ openModal(to); }, 200);
+    }
+    function togglePass(id) {
+        var el = document.getElementById(id);
+        if (el) el.type = el.type === 'password' ? 'text' : 'password';
+    }
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('modal-overlay')) {
+            closeModal(e.target.id);
+        }
+    });
+
+    // ===== SIGN UP =====
+    function handleSignUp() {
+        var name     = document.getElementById('su-name').value.trim();
+        var email    = document.getElementById('su-email').value.trim();
+        var pass     = document.getElementById('su-pass').value;
+        var pass2    = document.getElementById('su-pass2').value;
+        var errEl    = document.getElementById('su-error');
+
+        if (!name || !email || !pass || !pass2) {
+            errEl.textContent = `Fill in all the fields!`; return;
+        }
+        if (pass !== pass2) {
+            errEl.textContent = 'The passwords did not match!'; return;
+        }
+        if (pass.length < 6) {
+            errEl.textContent = `The password must be at least 6 characters long!`; return;
+        }
+
+        // Check if email already exists
+        var users = JSON.parse(localStorage.getItem('crx_users') || '[]');
+        var exists = users.find(function(u){ return u.email === email; });
+        if (exists) {
+            errEl.textContent = `This email is already registered!`; return;
+        }
+
+        // Save user
+        users.push({ name: name, email: email, pass: pass });
+        localStorage.setItem('crx_users', JSON.stringify(users));
+
+        errEl.textContent = '';
+        closeModal('modalSignUp');
+        // Clear fields
+        document.getElementById('su-name').value = '';
+        document.getElementById('su-email').value = '';
+        document.getElementById('su-pass').value = '';
+        document.getElementById('su-pass2').value = '';
+
+        // Redirect to index (About Us)
+        window.location.href = 'index.html';
+    }
+
+    // ===== SIGN IN =====
+    function handleSignIn() {
+        var email  = document.getElementById('si-email').value.trim();
+        var pass   = document.getElementById('si-pass').value;
+        var errEl  = document.getElementById('si-error');
+
+        if (!email || !pass) {
+            errEl.textContent = 'Enter your email and password!'; return;
+        }
+
+        var users = JSON.parse(localStorage.getItem('crx_users') || '[]');
+        var user  = users.find(function(u){ return u.email === email && u.pass === pass; });
+
+        if (!user) {
+            errEl.textContent = `Incorrect email or password!`; return;
+        }
+
+        errEl.textContent = '';
+        // Save session
+        localStorage.setItem('crx_session', JSON.stringify({ name: user.name, email: user.email }));
+        closeModal('modalSignIn');
+        window.location.href = 'index.html';
+    }
+    </script>
+
+</body>
+
+</html>
